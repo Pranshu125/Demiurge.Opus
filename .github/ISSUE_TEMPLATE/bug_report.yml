@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a layout defect, telemetry sync issue, or runtime error in Demiurge.Opus
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue with Demiurge.Opus.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Concise description of the visual, routing, or API behavior.
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Affected Route or Endpoint
+      placeholder: "/, /projects, /projects/civicgram, /api/concierge"
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport / Environment
+      options:
+        - Desktop (1440px+)
+        - Mobile (390px)
+        - Vercel Production
+        - Local Dev / Build
