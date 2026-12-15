@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Command, Menu, Sparkles, X } from "lucide-react";
+import { DemiurgeLogo, DemiurgeWordmark } from "@/components/DemiurgeLogo";
 
 const NAV_LINKS = [
   { label: "Overview", href: "/" },
@@ -29,29 +29,21 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/75 backdrop-blur-xl">
-      <div className="prism-hairline-top h-[1px] w-full opacity-55" aria-hidden="true" />
+    <header className="sticky top-0 z-40 border-b border-white/[0.14] bg-[#07080e]/55 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+      <div className="prism-hairline-top h-[1px] w-full opacity-65" aria-hidden="true" />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="focus-ring group flex min-h-[44px] shrink-0 cursor-pointer items-center gap-3 rounded-lg px-1"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="h-8 w-8 overflow-hidden rounded-lg ring-1 ring-white/15 shadow-[0_0_20px_rgba(91,61,245,0.22)] transition-transform duration-200 group-hover:scale-[1.03]">
-            <Image
-              src="/images/demiurge-opus-logo.png"
-              alt="Demiurge.Opus obsidian prism mark"
-              width={32}
-              height={32}
-              loading="eager"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <DemiurgeLogo
+            size={34}
+            className="transition-transform duration-200 group-hover:scale-[1.04]"
+          />
           <div className="flex items-center gap-2.5">
-            <span className="text-[15px] font-semibold tracking-tight text-[#f4f6fb]">
-              Demiurge.Opus
-            </span>
-            <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-[#a1a8bc] sm:inline-flex">
+            <DemiurgeWordmark size="sm" />
+            <span className="hidden rounded-full border border-white/15 bg-white/[0.05] px-2 py-0.5 font-mono text-[11px] text-[#a1a8bc] sm:inline-flex">
               Index
             </span>
           </div>
@@ -59,7 +51,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-[#0b0c12]/70 p-1 md:flex"
+          className="hidden items-center gap-1 rounded-full border border-white/[0.14] bg-white/[0.04] p-1 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] md:flex"
         >
           {NAV_LINKS.map((item) => {
             const active = isLinkActive(item.href);
@@ -84,7 +76,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={openConcierge}
-            className="prism-border-glow focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#0d0f17]/90 px-3.5 py-1.5 text-xs font-medium text-[#f4f6fb] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-[#141726] md:min-h-[36px]"
+            className="prism-border-glow focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-[#f4f6fb] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-colors hover:bg-white/[0.11] md:min-h-[36px]"
             aria-label="Open Project Concierge (Command+K)"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#ff6b2b]" aria-hidden="true" />
@@ -125,7 +117,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-panel"
-          className="border-t border-white/[0.08] bg-[#07080d]/95 px-4 py-4 backdrop-blur-2xl md:hidden"
+          className="border-t border-white/[0.14] bg-[#07080e]/80 px-4 py-4 backdrop-blur-2xl backdrop-saturate-150 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
             {NAV_LINKS.map((item) => {

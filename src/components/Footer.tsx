@@ -1,28 +1,21 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, ChevronDown, Scale } from "lucide-react";
 import { CLI_PROJECTS, FLAGSHIP_PROJECTS } from "@/data/projects";
+import { DemiurgeLogo, DemiurgeWordmark } from "@/components/DemiurgeLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#050507] text-[#a1a8bc]">
+    <footer className="relative z-10 border-t border-white/[0.14] bg-[#06070c]/55 text-[#a1a8bc] backdrop-blur-xl">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Top studio blurb */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-10 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/[0.1] pb-10 md:flex-row md:items-end">
           <div className="max-w-xl space-y-3">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="h-8 w-8 overflow-hidden rounded-lg ring-1 ring-white/15">
-                <Image
-                  src="/images/demiurge-opus-logo.png"
-                  alt="Demiurge.Opus prism mark"
-                  width={32}
-                  height={32}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <span className="text-base font-semibold tracking-tight text-[#f4f6fb]">
-                Demiurge.Opus
-              </span>
+            <Link
+              href="/"
+              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg pr-2"
+            >
+              <DemiurgeLogo size={38} />
+              <DemiurgeWordmark size="lg" />
             </Link>
             <p className="text-sm leading-relaxed text-[#a1a8bc]">
               Built by{" "}
@@ -196,7 +189,7 @@ export function Footer() {
             </p>
 
             <details className="group w-full sm:w-auto sm:max-w-xl">
-              <summary className="focus-ring inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:min-h-[36px] [&::-webkit-details-marker]:hidden">
+              <summary className="focus-ring inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-[#a1a8bc] backdrop-blur-md transition-colors hover:border-white/[0.28] hover:text-white sm:min-h-[36px] [&::-webkit-details-marker]:hidden">
                 <Scale className="h-3.5 w-3.5 text-[#2b7fff]" aria-hidden="true" />
                 <span>Ranking Methodology</span>
                 <ChevronDown

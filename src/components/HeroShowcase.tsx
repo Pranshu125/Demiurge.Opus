@@ -16,6 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import type { ProjectRecord } from "@/lib/concierge/types";
+import { NeuralBrainCore } from "@/components/NeuralBrainCore";
 
 interface HeroShowcaseProps {
   showcaseProjects: ProjectRecord[];
@@ -153,64 +154,79 @@ export function HeroShowcase({
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Hero Header */}
-        <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-[#0b0c12]/85 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md">
-            <span className="flex items-center gap-1" aria-hidden="true">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff6b2b]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff2e4c]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#5b3df5]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2b7fff]" />
-            </span>
-            <span className="font-mono text-[11px] tracking-wide text-[#c7cddc]">
-              Independent Developer Showcase &middot; Pranshu Agarwal
-            </span>
+        {/* Asymmetric 2-Column Hero Centerpiece + Beating Neural Brain */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Left Editorial Column */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="glass-card inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5">
+              <span className="flex items-center gap-1" aria-hidden="true">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff6b2b]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff2e4c]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#5b3df5]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2b7fff]" />
+              </span>
+              <span className="font-mono text-[11px] tracking-wide text-[#c7cddc]">
+                Independent Developer Showcase &middot; Pranshu Agarwal
+              </span>
+            </div>
+
+            <h1 className="font-display mt-6 text-4xl font-semibold leading-[1.03] tracking-[-0.03em] text-[#f4f6fb] sm:text-5xl md:text-6xl lg:text-[4rem]">
+              Engineering projects built to ship and endure.
+            </h1>
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#a1a8bc] sm:text-lg">
+              Curated studio index for{" "}
+              <span className="text-[#f4f6fb]">Pranshu Agarwal</span> spanning{" "}
+              <span className="text-[#d6dce9]">CivicGram</span>,{" "}
+              <span className="text-[#d6dce9]">J.A.R.V.I.S</span>,{" "}
+              <span className="text-[#d6dce9]">CabinSense-ODC</span>,{" "}
+              <span className="text-[#d6dce9]">Exammind</span>,{" "}
+              <span className="text-[#d6dce9]">VoidMapper</span>,{" "}
+              <span className="text-[#d6dce9]">Muzac</span>,{" "}
+              <span className="text-[#d6dce9]">BookFlix</span>, and{" "}
+              <span className="text-[#d6dce9]">MovieBox Cloud</span>.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/projects"
+                className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-sm font-semibold text-[#050507] shadow-[0_0_32px_rgba(255,255,255,0.18)] transition-all hover:bg-white"
+              >
+                <span>Explore Projects</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+
+              <Link
+                href="/profiles"
+                className="glass-card focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[#f4f6fb]"
+              >
+                <span>View Profiles</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => openConcierge()}
+                className="prism-border-glow focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#0b0c12]/80 px-5 py-2.5 text-sm font-medium text-[#f4f6fb] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl transition-colors hover:bg-[#131624]"
+              >
+                <Sparkles className="h-4 w-4 text-[#ff6b2b]" aria-hidden="true" />
+                <span>Ask Concierge</span>
+                <span className="hidden rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-[#a1a8bc] sm:inline-block">
+                  Cmd K
+                </span>
+              </button>
+            </div>
           </div>
 
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.03] tracking-[-0.03em] text-[#f4f6fb] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-            Engineering projects built to ship and endure.
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#a1a8bc] sm:text-lg">
-            Curated studio index for{" "}
-            <span className="text-[#f4f6fb]">Pranshu Agarwal</span> spanning{" "}
-            <span className="text-[#d6dce9]">CivicGram</span>,{" "}
-            <span className="text-[#d6dce9]">J.A.R.V.I.S</span>,{" "}
-            <span className="text-[#d6dce9]">CabinSense-ODC</span>,{" "}
-            <span className="text-[#d6dce9]">Exammind</span>,{" "}
-            <span className="text-[#d6dce9]">VoidMapper</span>,{" "}
-            <span className="text-[#d6dce9]">Muzac</span>,{" "}
-            <span className="text-[#d6dce9]">BookFlix</span>, and{" "}
-            <span className="text-[#d6dce9]">MovieBox Cloud</span>.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/projects"
-              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-sm font-semibold text-[#050507] shadow-[0_0_32px_rgba(255,255,255,0.18)] transition-all hover:bg-white"
-            >
-              <span>Explore Projects</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-
-            <Link
-              href="/profiles"
-              className="glass-card focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[#f4f6fb]"
-            >
-              <span>View Profiles</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => openConcierge()}
-              className="prism-border-glow focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#0b0c12]/90 px-5 py-2.5 text-sm font-medium text-[#f4f6fb] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-[#131624]"
-            >
-              <Sparkles className="h-4 w-4 text-[#ff6b2b]" aria-hidden="true" />
-              <span>Ask Concierge</span>
-              <span className="hidden rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-[#a1a8bc] sm:inline-block">
-                Cmd K
-              </span>
-            </button>
+          {/* Right Beating Neural Brain Centerpiece */}
+          <div className="min-w-0 lg:col-span-5">
+            <NeuralBrainCore
+              projects={items}
+              activeSlug={activeProject?.slug ?? ""}
+              onSelectSlug={(slug) => {
+                const idx = items.findIndex((p) => p.slug === slug);
+                if (idx >= 0) handleSelectTab(idx);
+              }}
+            />
           </div>
         </div>
 
@@ -240,10 +256,10 @@ export function HeroShowcase({
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => handleSelectTab(index)}
                       onKeyDown={(e) => handleTabKeyDown(e, index)}
-                      className={`focus-ring group relative min-h-[48px] cursor-pointer overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all ${
+                      className={`focus-ring group relative min-h-[48px] min-w-0 cursor-pointer overflow-hidden rounded-xl border px-3 py-2.5 text-left backdrop-blur-xl transition-all ${
                         isActive
-                          ? "border-white/20 bg-[#11131e]/95 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
-                          : "border-white/[0.08] bg-[#0b0c12]/70 text-[#a1a8bc] hover:border-white/15 hover:text-white"
+                          ? "border-white/22 bg-[#11131e]/88 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                          : "border-white/[0.08] bg-[#0b0c12]/60 text-[#a1a8bc] hover:border-white/15 hover:text-white"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
@@ -285,7 +301,7 @@ export function HeroShowcase({
                 type="button"
                 onClick={() => setIsPaused((prev) => !prev)}
                 aria-label={isPaused ? "Resume showcase auto-cycle" : "Pause showcase auto-cycle"}
-                className="focus-ring inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-xl border border-white/10 bg-[#0b0c12]/80 px-4 py-2.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:self-auto"
+                className="glass-card focus-ring inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-xl px-4 py-2.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:text-white sm:self-auto"
               >
                 {isPaused ? (
                   <>

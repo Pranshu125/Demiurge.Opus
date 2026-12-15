@@ -14,8 +14,9 @@ import { getGitHubTelemetry } from "@/lib/github";
 import { HERO_SHOWCASE_PROJECTS, STUDIO_PROFILE } from "@/data/projects";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { ProjectCard } from "@/components/ProjectCard";
-import { ConciergeLaunchButton } from "@/components/ProjectConcierge";
 import { ArchitectureTelemetryVisual } from "@/components/ArchitectureTelemetryVisual";
+import { NeuralSpinalBus, NeuralBridge } from "@/components/NeuralSpinalBus";
+import { NeuralChipCore } from "@/components/NeuralChipCore";
 
 export const revalidate = 3600;
 
@@ -46,28 +47,33 @@ export default async function HomePage() {
   ).filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
-    <div>
-      {/* 1. Hero + 6-Tab Showcase Console + GitHub Telemetry Strip */}
-      <HeroShowcase
-        showcaseProjects={showcaseProjects}
-        metrics={metrics}
-        source={source}
-      />
+    <div className="relative overflow-x-clip">
+      <NeuralSpinalBus />
 
-      {/* 2. Ranked Flagship Projects */}
-      <section
-        id="projects"
-        className="border-b border-white/[0.08] py-16 sm:py-24"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#ff6b2b]">
-                Curated Ranking
-              </p>
-              <h2 className="text-3xl font-semibold tracking-tight text-[#f4f6fb] sm:text-4xl">
-                Worthy projects, ranked by scope and execution.
-              </h2>
+      <div className="relative z-10">
+        {/* 1. Hero + Beating Neural Brain + 6-Tab Showcase Console + GitHub Telemetry Strip */}
+        <HeroShowcase
+          showcaseProjects={showcaseProjects}
+          metrics={metrics}
+          source={source}
+        />
+
+        <NeuralBridge label="SYNAPTIC RANKING MATRIX" accent="orange" />
+
+        {/* 2. Ranked Flagship Projects */}
+        <section
+          id="projects"
+          className="border-b border-white/[0.08] py-16 sm:py-24"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="max-w-2xl space-y-3">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#ff6b2b]">
+                  Curated Ranking
+                </p>
+                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#f4f6fb] sm:text-4xl">
+                  Worthy projects, ranked by scope and execution.
+                </h2>
               <p className="text-sm leading-relaxed text-[#a1a8bc] sm:text-base">
                 Every repository is evaluated across production uptime, system
                 architecture depth, commit velocity, and multi-runtime code
@@ -94,13 +100,15 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+        </section>
 
-      {/* 3. Open Source & Live Deployments Split */}
-      <section
-        id="stack"
-        className="border-b border-white/[0.08] py-16 sm:py-24"
-      >
+        <NeuralBridge label="SYSTEMS & TELEMETRY BUS" accent="blue" />
+
+        {/* 3. Open Source & Live Deployments Split */}
+        <section
+          id="stack"
+          className="border-b border-white/[0.08] py-16 sm:py-24"
+        >
         <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
           <ArchitectureTelemetryVisual projects={projects} />
 
@@ -110,7 +118,7 @@ export default async function HomePage() {
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#2b7fff]">
                 Systems &amp; Deployment
               </p>
-              <h2 className="text-3xl font-semibold tracking-tight text-[#f4f6fb] sm:text-4xl">
+              <h2 className="font-display text-3xl font-semibold tracking-tight text-[#f4f6fb] sm:text-4xl">
                 Open source &amp; live deployments.
               </h2>
               <p className="text-sm leading-relaxed text-[#a1a8bc] sm:text-base">
@@ -295,20 +303,22 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
 
-      {/* 4. Builder Profile & Platforms Spotlight */}
-      <section
-        id="profiles"
-        className="border-b border-white/[0.08] py-16 sm:py-24"
-      >
+        <NeuralBridge label="BUILDER IDENTITY NODE" accent="indigo" />
+
+        {/* 4. Builder Profile & Platforms Spotlight */}
+        <section
+          id="profiles"
+          className="border-b border-white/[0.08] py-16 sm:py-24"
+        >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#5b3df5]">
                 Studio Identity
               </p>
-              <h2 className="text-3xl font-semibold tracking-tight text-[#f4f6fb] sm:text-4xl">
+              <h2 className="font-display text-3xl font-semibold tracking-tight text-[#f4f6fb] sm:text-4xl">
                 Builder profile &amp; platforms.
               </h2>
             </div>
@@ -423,56 +433,13 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
 
-      {/* 5. Bottom Obsidian Mesh CTA */}
-      <section className="relative overflow-hidden py-20 sm:py-28">
-        <Image
-          src="/images/obsidian-mesh.jpg"
-          alt="Obsidian dark ambient mesh backdrop"
-          fill
-          sizes="100vw"
-          className="pointer-events-none object-cover opacity-45"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/75 to-[#050507]"
-          aria-hidden="true"
-        />
+        <NeuralBridge label="NPU-01 TERMINATION BAY" accent="red" />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#ff6b2b]">
-            Collaborate or Inspect
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#f4f6fb] sm:text-5xl">
-            Explore the codebases or interrogate any architecture live.
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#a1a8bc] sm:text-base">
-            Available for AI systems engineering, full-stack product builds, and
-            edge computer vision research. Launch the Command-K Concierge to
-            query stacks and data flows instantly.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <ConciergeLaunchButton label="Launch Concierge (Cmd K)" />
-
-            <Link
-              href="/projects"
-              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-sm font-semibold text-[#050507] transition-colors hover:bg-white"
-            >
-              <span>Inspect All Projects</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-
-            <a
-              href={`mailto:${STUDIO_PROFILE.email}`}
-              className="glass-card focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[#f4f6fb]"
-            >
-              <Mail className="h-4 w-4 text-[#2b7fff]" aria-hidden="true" />
-              <span>Get in Touch</span>
-            </a>
-          </div>
-        </div>
-      </section>
+        {/* 5. End-of-Page Neural Chip Core Illumination Bay */}
+        <NeuralChipCore metrics={metrics} />
+      </div>
     </div>
   );
 }

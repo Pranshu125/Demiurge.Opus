@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProjectConciergeLoader } from "@/components/ProjectConciergeLoader";
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
@@ -53,9 +61,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${hankenGrotesk.variable} ${jetbrainsMono.variable} dark`}
+      className={`${cormorantGaramond.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen overflow-x-hidden bg-[#050507] text-[#f4f6fb] antialiased">
+        <div className="matte-obsidian-bg" aria-hidden="true" />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-[#f4f6fb] focus:px-5 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#050507] focus:outline-none focus:ring-2 focus:ring-[#2b7fff] focus:ring-offset-2 focus:ring-offset-[#050507]"
@@ -64,7 +73,7 @@ export default function RootLayout({
         </a>
 
         <Navbar />
-        <main id="main-content" className="min-h-screen">
+        <main id="main-content" className="relative z-10 min-h-screen">
           {children}
         </main>
         <Footer />
