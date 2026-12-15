@@ -69,14 +69,14 @@ export function ConciergeLaunchButton({
       type="button"
       onClick={() =>
         window.dispatchEvent(
-          new CustomEvent("prismlab:open-concierge", {
+          new CustomEvent("demiurge-opus:open-concierge", {
             detail: query ? { query } : undefined,
           }),
         )
       }
       className={
         className ||
-        "prism-border-glow inline-flex items-center gap-2 rounded-full bg-[#0b0c12]/90 px-5 py-2.5 text-sm font-medium text-[#f4f6fb] transition-colors hover:bg-[#141726] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]/70"
+        "prism-border-glow focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#0b0c12]/90 px-5 py-2.5 text-sm font-medium text-[#f4f6fb] transition-colors hover:bg-[#141726]"
       }
     >
       <Sparkles className="h-4 w-4 text-[#ff6b2b]" aria-hidden="true" />
@@ -197,10 +197,10 @@ export function ProjectConcierge({
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("prismlab:open-concierge", handleOpenEvent);
+    window.addEventListener("demiurge-opus:open-concierge", handleOpenEvent);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("prismlab:open-concierge", handleOpenEvent);
+      window.removeEventListener("demiurge-opus:open-concierge", handleOpenEvent);
     };
   }, []);
 
@@ -310,7 +310,7 @@ export function ProjectConcierge({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="PrismLab Project Concierge"
+        aria-label="Demiurge.Opus Project Concierge"
         className="relative flex h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-white/12 bg-[#07080c]/92 shadow-[0_32px_90px_rgba(0,0,0,0.95)] backdrop-blur-2xl sm:h-[82vh] sm:rounded-2xl"
       >
         {/* Top-edge prismatic hairline */}
@@ -353,7 +353,7 @@ export function ProjectConcierge({
                   </span>
                 </div>
                 <p className="font-mono text-[11px] text-[#858da4]">
-                  Query {latestMeta.totalCatalogCount} PrismLab repositories, stacks, and architectures
+                  Query {latestMeta.totalCatalogCount} Demiurge.Opus repositories, stacks, and architectures
                 </p>
               </div>
             </div>
@@ -367,7 +367,7 @@ export function ProjectConcierge({
                     clearError();
                     setMessages([]);
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:min-h-[36px]"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
                   <span className="hidden sm:inline">Reset</span>
@@ -378,7 +378,7 @@ export function ProjectConcierge({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close Project Concierge"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+                className="focus-ring inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:h-9 sm:w-9"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -392,7 +392,7 @@ export function ProjectConcierge({
                 type="button"
                 onClick={() => setLiveOnly((prev) => !prev)}
                 aria-pressed={liveOnly}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]/60 ${
+                className={`focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] transition-colors sm:min-h-[32px] ${
                   liveOnly
                     ? "border-[#4ade80]/40 bg-[#4ade80]/12 text-[#86efac]"
                     : "border-white/10 bg-white/[0.03] text-[#a1a8bc] hover:text-white"
@@ -417,7 +417,7 @@ export function ProjectConcierge({
                     type="button"
                     onClick={() => setSelectedDomain(chip.value)}
                     aria-pressed={active}
-                    className={`rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70 ${
+                    className={`focus-ring min-h-[44px] cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] transition-colors sm:min-h-[32px] ${
                       active
                         ? "border-[#2b7fff]/50 bg-[#2b7fff]/15 text-white"
                         : "border-white/10 bg-white/[0.03] text-[#a1a8bc] hover:text-white"
@@ -443,7 +443,7 @@ export function ProjectConcierge({
                       setSelectedStack((prev) => (prev === stack ? null : stack))
                     }
                     aria-pressed={active}
-                    className={`rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]/70 ${
+                    className={`focus-ring min-h-[44px] cursor-pointer rounded-md border px-2.5 py-0.5 font-mono text-[11px] transition-colors sm:min-h-[28px] ${
                       active
                         ? "border-[#ff6b2b]/50 bg-[#ff6b2b]/15 text-[#ffb596]"
                         : "border-white/[0.08] bg-white/[0.02] text-[#a1a8bc] hover:border-white/20 hover:text-white"
@@ -484,7 +484,7 @@ export function ProjectConcierge({
                       key={prompt}
                       type="button"
                       onClick={() => void submitQuery(prompt)}
-                      className="glass-card flex items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-xs font-medium text-[#d6dce9] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+                      className="glass-card focus-ring flex min-h-[44px] cursor-pointer items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-xs font-medium text-[#d6dce9] transition-colors hover:text-white"
                     >
                       <span>{prompt}</span>
                       <ArrowRight
@@ -571,7 +571,7 @@ export function ProjectConcierge({
                   <button
                     type="button"
                     onClick={() => void stop()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] text-[#f4f6fb] hover:bg-white/[0.1]"
+                    className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-[#f4f6fb] hover:bg-white/[0.1] sm:min-h-[32px]"
                   >
                     <Square className="h-3 w-3" aria-hidden="true" />
                     <span>Stop</span>
@@ -588,7 +588,7 @@ export function ProjectConcierge({
                   <button
                     type="button"
                     onClick={clearError}
-                    className="rounded-md border border-[#ff2e4c]/40 px-2.5 py-1 font-mono text-[11px] text-white hover:bg-[#ff2e4c]/20"
+                    className="focus-ring min-h-[44px] cursor-pointer rounded-md border border-[#ff2e4c]/40 px-3 py-1 font-mono text-[11px] text-white hover:bg-[#ff2e4c]/20 sm:min-h-[32px]"
                   >
                     Dismiss
                   </button>
@@ -612,13 +612,13 @@ export function ProjectConcierge({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about stacks, FastAPI, live Vercel apps, or system data flows..."
-              aria-label="Ask PrismLab Project Concierge"
+              aria-label="Ask Demiurge.Opus Project Concierge"
               className="w-full bg-transparent text-sm text-[#f4f6fb] placeholder-[#858da4] focus:outline-none"
             />
             <button
               type="submit"
               disabled={!input.trim() || isBusy}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#f4f6fb] px-3.5 py-1.5 text-xs font-semibold text-[#050507] transition-all hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="focus-ring inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-[#f4f6fb] px-3.5 py-1.5 text-xs font-semibold text-[#050507] transition-all hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[36px]"
             >
               <span>Send</span>
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
@@ -671,7 +671,7 @@ function RecommendationCard({
           </span>
         </div>
 
-        <span className="font-mono text-[11px] text-[#a1a8bc]">
+        <span className="tabular-nums font-mono text-[11px] text-[#a1a8bc]">
           score <strong className="text-white">{item.score.toFixed(1)}</strong>
         </span>
       </div>
@@ -709,7 +709,7 @@ function RecommendationCard({
         <Link
           href={`/projects/${item.slug}`}
           onClick={onNavigate}
-          className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-white transition-colors hover:bg-white/[0.15]"
+          className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-white transition-colors hover:bg-white/[0.15] sm:min-h-[32px]"
         >
           <span>Inspect</span>
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -720,7 +720,7 @@ function RecommendationCard({
             href={item.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/10 px-3 py-1 text-[11px] font-medium text-[#86efac] transition-colors hover:bg-[#4ade80]/20"
+            className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/10 px-3 py-1 text-[11px] font-medium text-[#86efac] transition-colors hover:bg-[#4ade80]/20 sm:min-h-[32px]"
           >
             <span>Live</span>
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -731,7 +731,7 @@ function RecommendationCard({
           href={item.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-[#a1a8bc] transition-colors hover:text-white"
+          className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[32px]"
         >
           <span>GitHub</span>
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

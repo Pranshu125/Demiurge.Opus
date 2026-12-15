@@ -72,7 +72,10 @@ const STOP_WORDS = new Set([
   "overview",
   "portfolio",
   "pranshu",
-  "prismlab",
+  "demiurge",
+  "opus",
+  "demiurge.opus",
+  "demiurge-opus",
   "project",
   "projects",
   "repo",
@@ -606,7 +609,7 @@ export function buildDeterministicNarrative(query: string, matchResult: MatchRes
       .join("\n");
 
     return [
-      `PrismLab showcases ${PROJECTS.length} engineered repositories by ${STUDIO_PROFILE.name} (${STUDIO_PROFILE.degree}, ${STUDIO_PROFILE.academicYears}): ${STUDIO_PROFILE.totalFlagshipCount} flagship systems and ${STUDIO_PROFILE.totalCliCount} CLI utilities.`,
+      `Demiurge.Opus showcases ${PROJECTS.length} engineered repositories by ${STUDIO_PROFILE.name} (${STUDIO_PROFILE.degree}, ${STUDIO_PROFILE.academicYears}): ${STUDIO_PROFILE.totalFlagshipCount} flagship systems and ${STUDIO_PROFILE.totalCliCount} CLI utilities.`,
       "",
       `Live Vercel deployments (${STUDIO_PROFILE.liveApps.length}): ${liveList}.`,
       "",
@@ -686,7 +689,7 @@ export function buildDeterministicNarrative(query: string, matchResult: MatchRes
   );
 
   return [
-    `Identified ${matchedProjects.length} PrismLab systems${filterNote}:`,
+    `Identified ${matchedProjects.length} Demiurge.Opus systems${filterNote}:`,
     "",
     ...matchLines,
     "",

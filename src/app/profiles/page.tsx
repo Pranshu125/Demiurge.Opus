@@ -18,7 +18,7 @@ import { getGitHubTelemetry } from "@/lib/github";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Profiles & Identity | PrismLab",
+  title: "Profiles & Identity | Demiurge.Opus",
   description:
     "Developer identity hub for Pranshu Agarwal (Pranshu125): B.Tech CSE AI & ML, live Vercel production apps, GitHub footprint, and language breakdown.",
 };
@@ -121,23 +121,23 @@ export default async function ProfilesPage() {
                 href={STUDIO_PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.15]"
+                className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.15] sm:min-h-[38px]"
               >
                 <span>GitHub Profile</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
                 href={`mailto:${STUDIO_PROFILE.email}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#ff6b2b]/40 bg-[#ff6b2b]/15 px-4 py-2 text-xs font-medium text-[#ffd0ba] transition-colors hover:bg-[#ff6b2b]/25"
+                className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[#ff6b2b]/40 bg-[#ff6b2b]/15 px-4 py-2 text-xs font-medium text-[#ffd0ba] transition-colors hover:bg-[#ff6b2b]/25 sm:min-h-[38px]"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{STUDIO_PROFILE.email}</span>
               </a>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white"
+                className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:min-h-[38px]"
               >
-                <span>Browse {metrics.usableCount} Projects</span>
+                <span className="tabular-nums">Browse {metrics.usableCount} Projects</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -198,7 +198,7 @@ export default async function ProfilesPage() {
                     href={platform.url}
                     target={platform.url.startsWith("mailto:") ? undefined : "_blank"}
                     rel={platform.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                    className="relative z-10 mt-4 inline-flex items-center gap-1 font-mono text-xs text-[#f4f6fb] hover:underline"
+                    className="focus-ring relative z-10 mt-4 inline-flex min-h-[44px] w-fit cursor-pointer items-center gap-1 rounded-md font-mono text-xs text-[#f4f6fb] hover:underline sm:min-h-0"
                   >
                     <span>Open Channel</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -276,7 +276,7 @@ export default async function ProfilesPage() {
                     href={app.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-[#4ade80]/35 bg-[#4ade80]/12 px-3.5 py-1.5 text-xs font-medium text-[#a7f3c1] transition-colors hover:bg-[#4ade80]/22"
+                    className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-[#4ade80]/35 bg-[#4ade80]/12 px-3.5 py-1.5 text-xs font-medium text-[#a7f3c1] transition-colors hover:bg-[#4ade80]/22 sm:min-h-[36px]"
                   >
                     <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Launch App</span>
@@ -285,7 +285,7 @@ export default async function ProfilesPage() {
 
                   <Link
                     href={`/projects/${app.slug}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-[#f4f6fb] transition-colors hover:bg-white/[0.12]"
+                    className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-[#f4f6fb] transition-colors hover:bg-white/[0.12] sm:min-h-[36px]"
                   >
                     <span>Architecture Deep Dive</span>
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -318,7 +318,7 @@ export default async function ProfilesPage() {
             </div>
           </div>
 
-          <span className="font-mono text-xs text-[#a1a8bc]">
+          <span className="tabular-nums font-mono text-xs text-[#a1a8bc]">
             Total Indexed: {formatBytes(totalBytes)} | {metrics.totalCommits} Commits
           </span>
         </div>
@@ -361,10 +361,10 @@ export default async function ProfilesPage() {
                     {lang}
                   </span>
                 </div>
-                <p className="mt-2 font-mono text-lg font-semibold text-[#e2e7f4]">
+                <p className="tabular-nums mt-2 font-mono text-lg font-semibold text-[#e2e7f4]">
                   {pct.toFixed(1)}%
                 </p>
-                <p className="font-mono text-[11px] text-[#6c7388]">
+                <p className="tabular-nums font-mono text-[11px] text-[#858da4]">
                   {formatBytes(bytes)}
                 </p>
               </div>

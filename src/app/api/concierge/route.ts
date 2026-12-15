@@ -22,16 +22,18 @@ import type { ConciergeUIMessage, ProjectRecord } from "@/lib/concierge/types";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const incomingPartSchema = z.object({
-  type: z.literal("text"),
-  text: z.string().max(2000),
-});
+const incomingPartSchema = z
+  .object({
+    type: z.string().max(64),
+    text: z.string().max(4000).optional(),
+  })
+  .passthrough();
 
 const incomingMessageSchema = z.object({
   id: z.string().max(128).optional(),
   role: z.enum(["user", "assistant"]),
-  parts: z.array(incomingPartSchema).max(20).optional(),
-  content: z.string().max(2000).optional(),
+  parts: z.array(incomingPartSchema).max(40).optional(),
+  content: z.string().max(4000).optional(),
 });
 
 const conciergeRequestSchema = z.object({
@@ -49,7 +51,8 @@ type IncomingMessage = z.infer<typeof incomingMessageSchema>;
 function extractTextFromMessage(message: IncomingMessage): string {
   if (Array.isArray(message.parts) && message.parts.length > 0) {
     const joined = message.parts
-      .map((part) => part.text)
+      .filter((part) => part.type === "text" && typeof part.text === "string")
+      .map((part) => part.text ?? "")
       .join(" ")
       .trim();
     if (joined.length > 0) {
@@ -97,10 +100,10 @@ function buildSystemPrompt(matchResult: MatchResult): string {
     .join("\n\n---\n\n");
 
   return [
-    `You are the PrismLab Architecture Concierge for ${STUDIO_PROFILE.name} (${STUDIO_PROFILE.login}).`,
+    `You are the Demiurge.Opus Architecture Concierge for ${STUDIO_PROFILE.name} (${STUDIO_PROFILE.login}).`,
     `Profile: ${STUDIO_PROFILE.degree} (${STUDIO_PROFILE.academicYears}). Bio: ${STUDIO_PROFILE.bio}`,
     `Rules:`,
-    `1. Answer strictly using the verified PrismLab catalog data below. Never invent metrics, URLs, or repositories.`,
+    `1. Answer strictly using the verified Demiurge.Opus catalog data below. Never invent metrics, URLs, or repositories.`,
     `2. Use zero emojis anywhere in your response.`,
     `3. Be concise, technical, and architecture-focused (patterns, data flows, stacks, deployment posture).`,
     `4. Mention exact live Vercel URLs or GitHub links when relevant.`,

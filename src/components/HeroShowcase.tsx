@@ -94,7 +94,7 @@ export function HeroShowcase({
 
   const openConcierge = (query?: string) => {
     window.dispatchEvent(
-      new CustomEvent("prismlab:open-concierge", {
+      new CustomEvent("demiurge-opus:open-concierge", {
         detail: query ? { query } : undefined,
       }),
     );
@@ -187,7 +187,7 @@ export function HeroShowcase({
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-sm font-semibold text-[#050507] shadow-[0_0_32px_rgba(255,255,255,0.18)] transition-all hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-sm font-semibold text-[#050507] shadow-[0_0_32px_rgba(255,255,255,0.18)] transition-all hover:bg-white"
             >
               <span>Explore Projects</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function HeroShowcase({
 
             <Link
               href="/profiles"
-              className="glass-card inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[#f4f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+              className="glass-card focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[#f4f6fb]"
             >
               <span>View Profiles</span>
             </Link>
@@ -203,7 +203,7 @@ export function HeroShowcase({
             <button
               type="button"
               onClick={() => openConcierge()}
-              className="prism-border-glow inline-flex items-center gap-2 rounded-full bg-[#0b0c12]/90 px-5 py-2.5 text-sm font-medium text-[#f4f6fb] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-[#131624] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]/70"
+              className="prism-border-glow focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#0b0c12]/90 px-5 py-2.5 text-sm font-medium text-[#f4f6fb] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-[#131624]"
             >
               <Sparkles className="h-4 w-4 text-[#ff6b2b]" aria-hidden="true" />
               <span>Ask Concierge</span>
@@ -240,14 +240,14 @@ export function HeroShowcase({
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => handleSelectTab(index)}
                       onKeyDown={(e) => handleTabKeyDown(e, index)}
-                      className={`group relative overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70 ${
+                      className={`focus-ring group relative min-h-[48px] cursor-pointer overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all ${
                         isActive
                           ? "border-white/20 bg-[#11131e]/95 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                           : "border-white/[0.08] bg-[#0b0c12]/70 text-[#a1a8bc] hover:border-white/15 hover:text-white"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-mono text-[10px] text-[#6c7388]">
+                        <span className="tabular-nums font-mono text-[10px] text-[#858da4]">
                           0{index + 1}
                         </span>
                         <span
@@ -285,7 +285,7 @@ export function HeroShowcase({
                 type="button"
                 onClick={() => setIsPaused((prev) => !prev)}
                 aria-label={isPaused ? "Resume showcase auto-cycle" : "Pause showcase auto-cycle"}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-xl border border-white/10 bg-[#0b0c12]/80 px-3.5 py-2.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70 sm:self-auto"
+                className="focus-ring inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-xl border border-white/10 bg-[#0b0c12]/80 px-4 py-2.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:self-auto"
               >
                 {isPaused ? (
                   <>
@@ -331,7 +331,7 @@ export function HeroShowcase({
                 {/* Stage Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-xs text-[#f4f6fb]">
+                    <span className="tabular-nums rounded-md border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-xs text-[#f4f6fb]">
                       0{safeIndex + 1} / 0{items.length}
                     </span>
                     <span className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-xs text-[#c7cddc]">
@@ -356,7 +356,7 @@ export function HeroShowcase({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 font-mono text-xs text-[#a1a8bc]">
+                  <div className="tabular-nums flex items-center gap-3 font-mono text-xs text-[#a1a8bc]">
                     <span className="rounded-full border border-white/12 bg-black/50 px-3 py-1">
                       Score{" "}
                       <span className="font-semibold text-white">
@@ -364,11 +364,11 @@ export function HeroShowcase({
                       </span>
                     </span>
                     <span className="hidden items-center gap-1 sm:inline-flex">
-                      <GitCommitHorizontal className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
+                      <GitCommitHorizontal className="h-3.5 w-3.5 text-[#858da4]" aria-hidden="true" />
                       <span>{activeProject.commits} commits</span>
                     </span>
                     <span className="hidden items-center gap-1 sm:inline-flex">
-                      <Star className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
+                      <Star className="h-3.5 w-3.5 text-[#858da4]" aria-hidden="true" />
                       <span>{activeProject.stars}</span>
                     </span>
                   </div>
@@ -443,7 +443,7 @@ export function HeroShowcase({
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
                       href={`/projects/${activeProject.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f6fb] px-4 py-2 text-xs font-semibold text-[#050507] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+                      className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full bg-[#f4f6fb] px-4 py-2 text-xs font-semibold text-[#050507] transition-colors hover:bg-white sm:min-h-[38px]"
                     >
                       <span>Open Project</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -454,7 +454,7 @@ export function HeroShowcase({
                         href={activeProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#4ade80]/35 bg-[#4ade80]/12 px-4 py-2 text-xs font-medium text-[#86efac] transition-colors hover:bg-[#4ade80]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]/60"
+                        className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[#4ade80]/35 bg-[#4ade80]/12 px-4 py-2 text-xs font-medium text-[#86efac] transition-colors hover:bg-[#4ade80]/20 sm:min-h-[38px]"
                       >
                         <span>Live App</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -465,7 +465,7 @@ export function HeroShowcase({
                       href={activeProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-[#f4f6fb] transition-colors hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+                      className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-[#f4f6fb] transition-colors hover:bg-white/[0.1] sm:min-h-[38px]"
                     >
                       <span>GitHub</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -477,7 +477,7 @@ export function HeroShowcase({
                     onClick={() =>
                       openConcierge(`Explain the architecture of ${activeProject.displayTitle}`)
                     }
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-2 text-xs font-medium text-[#f4f6fb] transition-colors hover:border-[#ff6b2b]/50 hover:bg-[#141726] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]/70"
+                    className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-2 text-xs font-medium text-[#f4f6fb] transition-colors hover:border-[#ff6b2b]/50 hover:bg-[#141726] sm:min-h-[38px]"
                   >
                     <Sparkles className="h-3.5 w-3.5 text-[#ff6b2b]" aria-hidden="true" />
                     <span>Analyze with Concierge</span>
@@ -516,10 +516,10 @@ export function HeroShowcase({
                   aria-hidden="true"
                 />
                 <p className="font-mono text-[11px] text-[#a1a8bc]">{tile.label}</p>
-                <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#f4f6fb]">
+                <p className="tabular-nums mt-2 font-mono text-2xl font-semibold tracking-tight text-[#f4f6fb]">
                   {tile.value}
                 </p>
-                <p className="mt-1 text-xs text-[#6c7388]">{tile.detail}</p>
+                <p className="mt-1 text-xs text-[#858da4]">{tile.detail}</p>
               </div>
             ))}
           </div>

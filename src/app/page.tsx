@@ -15,6 +15,7 @@ import { HERO_SHOWCASE_PROJECTS, STUDIO_PROFILE } from "@/data/projects";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ConciergeLaunchButton } from "@/components/ProjectConcierge";
+import { ArchitectureTelemetryVisual } from "@/components/ArchitectureTelemetryVisual";
 
 export const revalidate = 3600;
 
@@ -76,9 +77,9 @@ export default async function HomePage() {
 
             <Link
               href="/projects"
-              className="glass-card inline-flex shrink-0 items-center gap-2 self-start rounded-full px-5 py-2.5 text-xs font-medium text-[#f4f6fb] transition-colors hover:text-white md:self-auto"
+              className="glass-card focus-ring inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 self-start rounded-full px-5 py-2.5 text-xs font-medium text-[#f4f6fb] transition-colors hover:text-white md:self-auto"
             >
-              <span>View all {metrics.usableCount} usable projects</span>
+              <span className="tabular-nums">View all {metrics.usableCount} usable projects</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -100,10 +101,12 @@ export default async function HomePage() {
         id="stack"
         className="border-b border-white/[0.08] py-16 sm:py-24"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
+          <ArchitectureTelemetryVisual projects={projects} />
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             {/* Left Editorial Philosophy Column */}
-            <div className="space-y-6 lg:col-span-5">
+            <div className="min-w-0 space-y-6 lg:col-span-5">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#2b7fff]">
                 Systems &amp; Deployment
               </p>
@@ -111,35 +114,35 @@ export default async function HomePage() {
                 Open source &amp; live deployments.
               </h2>
               <p className="text-sm leading-relaxed text-[#a1a8bc] sm:text-base">
-                PrismLab ships across two complementary tracks: zero-dependency
+                Demiurge.Opus ships across two complementary tracks: zero-dependency
                 serverless web apps running live on Vercel edge infrastructure,
                 and deep technical microservices spanning FastAPI, ONNX Runtime,
                 WebGL shaders, and multi-model AI cascades.
               </p>
 
-              <div className="glass-card space-y-3 rounded-2xl p-5">
+              <div className="glass-card min-w-0 space-y-3 rounded-2xl p-5">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#f4f6fb]">
-                  <Layers className="h-3.5 w-3.5 text-[#ff6b2b]" aria-hidden="true" />
+                  <Layers className="h-3.5 w-3.5 shrink-0 text-[#ff6b2b]" aria-hidden="true" />
                   <span>Core Engineering Principles</span>
                 </div>
                 <ul className="space-y-2 text-xs leading-relaxed text-[#a1a8bc]">
                   <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#ff6b2b]" />
-                    <span>
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#ff6b2b]" aria-hidden="true" />
+                    <span className="min-w-0">
                       Closed-loop verification from sensor or social ingestion to
                       audited state resolution.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#2b7fff]" />
-                    <span>
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#2b7fff]" aria-hidden="true" />
+                    <span className="min-w-0">
                       Lean runtime dependencies paired with hardened CSP, HSTS,
                       and deterministic fallbacks.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#5b3df5]" />
-                    <span>
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#5b3df5]" aria-hidden="true" />
+                    <span className="min-w-0">
                       Clear data-flow boundaries across Python, TypeScript,
                       React 19, and native hardware buses.
                     </span>
@@ -152,14 +155,14 @@ export default async function HomePage() {
                   href={STUDIO_PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-xs font-semibold text-[#050507] transition-colors hover:bg-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-xs font-semibold text-[#050507] transition-colors hover:bg-white sm:min-h-[38px]"
                 >
                   <span>github.com/Pranshu125</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <Link
                   href="/projects"
-                  className="glass-card inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-medium text-[#d6dce9] hover:text-white"
+                  className="glass-card focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-medium text-[#d6dce9] hover:text-white sm:min-h-[38px]"
                 >
                   <span>Full Repository Index</span>
                 </Link>
@@ -167,13 +170,13 @@ export default async function HomePage() {
             </div>
 
             {/* Right Column: 4 Live Vercel Deployments + Key Open-Source Repos */}
-            <div className="space-y-6 lg:col-span-7">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
               {/* Live Vercel Deployments */}
-              <div className="glass-card rounded-2xl p-5 sm:p-6">
+              <div className="glass-card min-w-0 rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
                   <div className="flex items-center gap-2">
                     <Globe className="h-4 w-4 text-[#4ade80]" aria-hidden="true" />
-                    <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[#f4f6fb]">
+                    <h3 className="tabular-nums font-mono text-xs uppercase tracking-[0.12em] text-[#f4f6fb]">
                       Live Vercel Deployments ({STUDIO_PROFILE.liveApps.length})
                     </h3>
                   </div>
@@ -192,7 +195,7 @@ export default async function HomePage() {
                         <div className="flex items-center justify-between gap-2">
                           <Link
                             href={`/projects/${app.slug}`}
-                            className="text-sm font-semibold text-[#f4f6fb] hover:underline"
+                            className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center rounded text-sm font-semibold text-[#f4f6fb] hover:underline sm:min-h-0"
                           >
                             {app.name}
                           </Link>
@@ -204,7 +207,7 @@ export default async function HomePage() {
                             Live
                           </span>
                         </div>
-                        <p className="mt-1 font-mono text-[11px] text-[#6c7388]">
+                        <p className="mt-1 font-mono text-[11px] text-[#858da4]">
                           {app.category}
                         </p>
                       </div>
@@ -214,7 +217,7 @@ export default async function HomePage() {
                           href={app.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 truncate font-mono text-[11px] text-[#a1a8bc] transition-colors hover:text-white"
+                          className="focus-ring inline-flex min-h-[44px] w-full cursor-pointer items-center gap-1 truncate rounded font-mono text-[11px] text-[#a1a8bc] transition-colors hover:text-white sm:min-h-0"
                         >
                           <span className="truncate">
                             {app.url.replace("https://", "")}
@@ -228,7 +231,7 @@ export default async function HomePage() {
               </div>
 
               {/* Key Open-Source Repositories */}
-              <div className="glass-card rounded-2xl p-5 sm:p-6">
+              <div className="glass-card min-w-0 rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
                   <div className="flex items-center gap-2">
                     <Terminal className="h-4 w-4 text-[#2b7fff]" aria-hidden="true" />
@@ -236,7 +239,7 @@ export default async function HomePage() {
                       Key Open-Source Repositories
                     </h3>
                   </div>
-                  <span className="font-mono text-[11px] text-[#6c7388]">
+                  <span className="font-mono text-[11px] text-[#858da4]">
                     Source &amp; Licenses
                   </span>
                 </div>
@@ -251,7 +254,7 @@ export default async function HomePage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <Link
                             href={`/projects/${repo.slug}`}
-                            className="text-sm font-semibold text-[#f4f6fb] hover:text-[#2b7fff]"
+                            className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center rounded text-sm font-semibold text-[#f4f6fb] hover:text-[#2b7fff] sm:min-h-0"
                           >
                             {repo.displayTitle}
                           </Link>
@@ -267,12 +270,12 @@ export default async function HomePage() {
                         </p>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-3 font-mono text-[11px] text-[#a1a8bc]">
+                      <div className="tabular-nums flex shrink-0 items-center gap-3 font-mono text-[11px] text-[#a1a8bc]">
                         <span className="rounded bg-white/[0.04] px-2 py-0.5 text-[#d6dce9]">
                           {repo.primaryLanguage}
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <GitCommitHorizontal className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
+                          <GitCommitHorizontal className="h-3.5 w-3.5 text-[#858da4]" aria-hidden="true" />
                           <span>{repo.commits}</span>
                         </span>
                         <a
@@ -280,7 +283,7 @@ export default async function HomePage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open ${repo.displayTitle} on GitHub`}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[#a1a8bc] transition-colors hover:border-white/25 hover:text-white"
+                          className="focus-ring inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[#a1a8bc] transition-colors hover:border-white/25 hover:text-white sm:h-8 sm:w-8"
                         >
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
@@ -311,7 +314,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/profiles"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:text-white"
+              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md font-mono text-xs text-[#a1a8bc] transition-colors hover:text-white sm:min-h-0"
             >
               <span>Inspect full developer dossier</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -323,8 +326,8 @@ export default async function HomePage() {
               className="prism-hairline-top pointer-events-none absolute inset-x-0 top-0 h-[1px] opacity-70"
               aria-hidden="true"
             />
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start lg:col-span-7">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start lg:col-span-7">
                 <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-[#0b0c12] shadow-[0_0_30px_rgba(43,127,255,0.2)]">
                   <Image
                     src={STUDIO_PROFILE.avatarUrl}
@@ -354,7 +357,7 @@ export default async function HomePage() {
                       href={STUDIO_PROFILE.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#d6dce9] transition-colors hover:border-white/25 hover:text-white"
+                      className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-[#d6dce9] transition-colors hover:border-white/25 hover:text-white sm:min-h-[34px]"
                     >
                       <span>GitHub @{STUDIO_PROFILE.login}</span>
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -364,7 +367,7 @@ export default async function HomePage() {
                       href="https://civicgram-pranshu125.vercel.app"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#d6dce9] transition-colors hover:border-white/25 hover:text-white"
+                      className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-[#d6dce9] transition-colors hover:border-white/25 hover:text-white sm:min-h-[34px]"
                     >
                       <span>Vercel pranshu125</span>
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -372,7 +375,7 @@ export default async function HomePage() {
 
                     <a
                       href={`mailto:${STUDIO_PROFILE.email}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[#d6dce9] transition-colors hover:border-white/25 hover:text-white"
+                      className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-[#d6dce9] transition-colors hover:border-white/25 hover:text-white sm:min-h-[34px]"
                     >
                       <Mail className="h-3 w-3 text-[#ff6b2b]" aria-hidden="true" />
                       <span>{STUDIO_PROFILE.email}</span>
@@ -381,22 +384,22 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#050507]/75 p-5 lg:col-span-5">
-                <div className="grid grid-cols-2 gap-4 font-mono">
+              <div className="flex min-w-0 flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#050507]/75 p-5 lg:col-span-5">
+                <div className="tabular-nums grid grid-cols-2 gap-4 font-mono">
                   <div>
-                    <p className="text-[11px] text-[#6c7388]">Public Repos</p>
+                    <p className="text-[11px] text-[#858da4]">Public Repos</p>
                     <p className="mt-1 text-xl font-semibold text-[#f4f6fb]">
                       {STUDIO_PROFILE.publicReposCount}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#6c7388]">Live Vercel Apps</p>
+                    <p className="text-[11px] text-[#858da4]">Live Vercel Apps</p>
                     <p className="mt-1 text-xl font-semibold text-[#86efac]">
                       {metrics.liveCount}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#6c7388]">Flagship Systems</p>
+                    <p className="text-[11px] text-[#858da4]">Flagship Systems</p>
                     <p className="mt-1 text-xl font-semibold text-[#f4f6fb]">
                       {metrics.flagshipCount}
                     </p>
@@ -411,7 +414,7 @@ export default async function HomePage() {
 
                 <Link
                   href="/profiles"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f4f6fb] px-4 py-2.5 text-xs font-semibold text-[#050507] transition-colors hover:bg-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#f4f6fb] px-4 py-2.5 text-xs font-semibold text-[#050507] transition-colors hover:bg-white sm:min-h-[38px]"
                 >
                   <span>Open Profiles &amp; Credentials</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -454,7 +457,7 @@ export default async function HomePage() {
 
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-sm font-semibold text-[#050507] transition-colors hover:bg-white"
+              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#f4f6fb] px-5 py-2.5 text-sm font-semibold text-[#050507] transition-colors hover:bg-white"
             >
               <span>Inspect All Projects</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -462,7 +465,7 @@ export default async function HomePage() {
 
             <a
               href={`mailto:${STUDIO_PROFILE.email}`}
-              className="glass-card inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[#f4f6fb]"
+              className="glass-card focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[#f4f6fb]"
             >
               <Mail className="h-4 w-4 text-[#2b7fff]" aria-hidden="true" />
               <span>Get in Touch</span>

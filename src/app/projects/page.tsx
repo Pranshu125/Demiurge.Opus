@@ -8,7 +8,7 @@ import { getGitHubTelemetry } from "@/lib/github";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Projects Directory | PrismLab",
+  title: "Projects Directory | Demiurge.Opus",
   description:
     "Explore 11 usable full-stack, AI agent, edge CV, WebGL, and CLI systems engineered by Pranshu Agarwal (Pranshu125).",
 };
@@ -71,14 +71,14 @@ export default async function ProjectsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <a
             href="#ranking"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-[#f4f6fb] transition-colors hover:bg-white/[0.12]"
+            className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-[#f4f6fb] transition-colors hover:bg-white/[0.12] sm:min-h-[38px]"
           >
             <span>Jump to Score Ranking</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
           <Link
             href="/profiles"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#5b3df5]/40 bg-[#5b3df5]/15 px-4 py-2 text-xs font-medium text-[#d4ccff] transition-colors hover:bg-[#5b3df5]/25"
+            className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[#5b3df5]/40 bg-[#5b3df5]/15 px-4 py-2 text-xs font-medium text-[#d4ccff] transition-colors hover:bg-[#5b3df5]/25 sm:min-h-[38px]"
           >
             <span>Developer Profile</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -96,10 +96,10 @@ export default async function ProjectsPage() {
             key={tile.label}
             className={`glass-card rounded-2xl border-t-2 ${tile.accent} p-5`}
           >
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6c7388]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#858da4]">
               {tile.label}
             </p>
-            <p className="mt-2 font-mono text-3xl font-semibold tracking-tight text-[#f4f6fb]">
+            <p className="tabular-nums mt-2 font-mono text-3xl font-semibold tracking-tight text-[#f4f6fb]">
               {tile.value}
             </p>
             <p className="mt-1 text-xs text-[#a1a8bc]">{tile.detail}</p>
@@ -142,7 +142,7 @@ export default async function ProjectsPage() {
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#050507]/70 px-4 py-3 transition-colors hover:border-white/20"
+                  className="focus-ring flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-white/[0.08] bg-[#050507]/70 px-4 py-3 transition-colors hover:border-white/20"
                 >
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#f4f6fb]">

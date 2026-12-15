@@ -39,7 +39,7 @@ export function openConciergeWithQuery(query?: string, focusSlug?: string) {
     return;
   }
   window.dispatchEvent(
-    new CustomEvent("prismlab:open-concierge", {
+    new CustomEvent("demiurge-opus:open-concierge", {
       detail: {
         ...(query ? { query } : {}),
         ...(focusSlug ? { focusSlug } : {}),

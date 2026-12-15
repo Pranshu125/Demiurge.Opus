@@ -2,7 +2,7 @@ import type { ProjectRecord, StudioProfile } from "@/lib/concierge/types";
 
 export const STUDIO_PROFILE: StudioProfile = {
   name: "Pranshu Agarwal",
-  brandName: "PrismLab",
+  brandName: "Demiurge.Opus",
   login: "Pranshu125",
   email: "agarwalpranshu125@gmail.com",
   avatarUrl: "https://avatars.githubusercontent.com/u/170943147?v=4",

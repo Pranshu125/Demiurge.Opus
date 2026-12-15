@@ -57,7 +57,7 @@ async function fetchGitHubTelemetryInternal(
     } = {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "PrismLab-Portfolio",
+        "User-Agent": "DemiurgeOpus-Showcase",
         ...(process.env.GITHUB_TOKEN
           ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN }
           : {}),

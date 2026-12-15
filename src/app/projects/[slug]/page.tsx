@@ -84,11 +84,11 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) {
     return {
-      title: "Project Not Found | PrismLab",
+      title: "Project Not Found | Demiurge.Opus",
     };
   }
   return {
-    title: `${project.displayTitle} | PrismLab Architecture Deep Dive`,
+    title: `${project.displayTitle} | Demiurge.Opus Architecture Deep Dive`,
     description: project.tagline,
   };
 }
@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white"
+          className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:min-h-[36px]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Directory</span>
@@ -193,7 +193,7 @@ export default async function ProjectDetailPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#4ade80]/40 bg-[#4ade80]/15 px-5 py-2.5 text-xs font-semibold text-[#a7f3c1] transition-colors hover:bg-[#4ade80]/25"
+                className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[#4ade80]/40 bg-[#4ade80]/15 px-5 py-2.5 text-xs font-semibold text-[#a7f3c1] transition-colors hover:bg-[#4ade80]/25"
               >
                 <span>Open Live Deployment</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -204,7 +204,7 @@ export default async function ProjectDetailPage({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.15]"
+              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.15]"
             >
               <span>View GitHub Source</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -297,14 +297,14 @@ export default async function ProjectDetailPage({
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6c7388]">
               Composite Score Breakdown
             </p>
-            <div className="mt-3 flex items-baseline gap-2">
+            <div className="tabular-nums mt-3 flex items-baseline gap-2">
               <span className="font-mono text-4xl font-semibold text-[#f4f6fb]">
                 {project.score.toFixed(1)}
               </span>
-              <span className="font-mono text-xs text-[#6c7388]">/ 100.0</span>
+              <span className="font-mono text-xs text-[#858da4]">/ 100.0</span>
             </div>
 
-            <div className="mt-5 space-y-4">
+            <div className="tabular-nums mt-5 space-y-4">
               <div>
                 <div className="mb-1.5 flex justify-between font-mono text-xs">
                   <span className="text-[#a1a8bc]">Composite Index</span>
@@ -411,7 +411,7 @@ export default async function ProjectDetailPage({
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6c7388]">
               GitHub Telemetry
             </p>
-            <dl className="mt-4 space-y-3 font-mono text-xs">
+            <dl className="tabular-nums mt-4 space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                 <dt className="inline-flex items-center gap-2 text-[#a1a8bc]">
                   <GitCommitHorizontal className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
@@ -475,7 +475,7 @@ export default async function ProjectDetailPage({
         <section className="mt-12">
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="glass-card flex items-center justify-between rounded-2xl p-5 transition-transform hover:-translate-y-0.5"
+            className="glass-card focus-ring flex min-h-[44px] cursor-pointer items-center justify-between rounded-2xl p-5 transition-transform hover:-translate-y-0.5"
           >
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6c7388]">

@@ -80,7 +80,7 @@ export function ProjectCard({ project, rank, compact = false }: ProjectCardProps
           <div className="flex flex-wrap items-center gap-2">
             {typeof rank === "number" && (
               <span
-                className={`rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-xs font-semibold ${accent.rankText}`}
+                className={`tabular-nums rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-xs font-semibold ${accent.rankText}`}
               >
                 #{String(rank).padStart(2, "0")}
               </span>
@@ -114,7 +114,7 @@ export function ProjectCard({ project, rank, compact = false }: ProjectCardProps
           <h3 className="text-xl font-semibold tracking-tight text-[#f4f6fb] transition-colors group-hover:text-white">
             <Link
               href={`/projects/${project.slug}`}
-              className="focus-visible:outline-none focus-visible:underline"
+              className="focus-ring inline-block cursor-pointer rounded-md hover:underline"
             >
               {project.displayTitle}
             </Link>
@@ -161,18 +161,18 @@ export function ProjectCard({ project, rank, compact = false }: ProjectCardProps
 
       {/* Telemetry & Actions */}
       <div className="relative z-10 mt-5 border-t border-white/[0.08] pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#a1a8bc]">
+        <div className="tabular-nums flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#a1a8bc]">
           <div className="flex flex-wrap items-center gap-3">
             <span title="Composite score">
-              <span className="text-[#6c7388]">score </span>
+              <span className="text-[#858da4]">score </span>
               <span className="font-semibold text-[#f4f6fb]">{project.score.toFixed(1)}</span>
             </span>
             <span className="inline-flex items-center gap-1" title="Commits">
-              <GitCommitHorizontal className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
+              <GitCommitHorizontal className="h-3.5 w-3.5 text-[#858da4]" aria-hidden="true" />
               <span>{project.commits}</span>
             </span>
             <span className="inline-flex items-center gap-1" title="GitHub stars">
-              <Star className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
+              <Star className="h-3.5 w-3.5 text-[#858da4]" aria-hidden="true" />
               <span>{project.stars}</span>
             </span>
           </div>
@@ -184,7 +184,7 @@ export function ProjectCard({ project, rank, compact = false }: ProjectCardProps
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+            className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.15] sm:min-h-[36px]"
           >
             <span>Inspect</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function ProjectCard({ project, rank, compact = false }: ProjectCardProps
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/10 px-3 py-1.5 text-xs font-medium text-[#86efac] transition-colors hover:bg-[#4ade80]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]/60"
+              className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/10 px-3 py-1.5 text-xs font-medium text-[#86efac] transition-colors hover:bg-[#4ade80]/20 sm:min-h-[36px]"
             >
               <span>Live</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -206,7 +206,7 @@ export function ProjectCard({ project, rank, compact = false }: ProjectCardProps
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+            className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:min-h-[36px]"
           >
             <span>GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -215,7 +215,7 @@ export function ProjectCard({ project, rank, compact = false }: ProjectCardProps
           <button
             type="button"
             onClick={handleAskAi}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0b0c12]/90 px-3 py-1.5 text-xs font-medium text-[#f4f6fb] transition-colors hover:border-[#ff6b2b]/50 hover:bg-[#141726] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b2b]/70"
+            className="focus-ring ml-auto inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-[#0b0c12]/90 px-3 py-1.5 text-xs font-medium text-[#f4f6fb] transition-colors hover:border-[#ff6b2b]/50 hover:bg-[#141726] sm:min-h-[36px]"
           >
             <Sparkles className="h-3 w-3 text-[#ff6b2b]" aria-hidden="true" />
             <span>Ask AI</span>

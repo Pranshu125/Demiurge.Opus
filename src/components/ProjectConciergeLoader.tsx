@@ -36,10 +36,10 @@ export function ProjectConciergeLoader() {
     };
 
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("prismlab:open-concierge", onOpen);
+    window.addEventListener("demiurge-opus:open-concierge", onOpen);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("prismlab:open-concierge", onOpen);
+      window.removeEventListener("demiurge-opus:open-concierge", onOpen);
     };
   }, [mounted]);
 

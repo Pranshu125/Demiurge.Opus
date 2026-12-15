@@ -197,7 +197,7 @@ export function ProjectsDirectoryClient({
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search by project, stack (FastAPI, WebGL, ONNX), or architecture..."
                 aria-label="Search projects"
-                className="w-full rounded-xl border border-white/10 bg-[#050507]/85 py-2.5 pl-10 pr-4 text-sm text-[#f4f6fb] placeholder:text-[#6c7388] focus:border-[#2b7fff]/60 focus:outline-none focus:ring-2 focus:ring-[#2b7fff]/30"
+                className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#050507]/85 py-2.5 pl-10 pr-4 text-sm text-[#f4f6fb] placeholder:text-[#858da4] focus:border-[#2b7fff]/60 focus:outline-none focus:ring-2 focus:ring-[#2b7fff]/50"
               />
             </div>
 
@@ -222,7 +222,7 @@ export function ProjectsDirectoryClient({
                 type="button"
                 onClick={handleRefreshTelemetry}
                 disabled={isRefreshing}
-                className="inline-flex items-center gap-2 rounded-full border border-[#2b7fff]/35 bg-[#2b7fff]/15 px-4 py-2 text-xs font-medium text-[#cfe2ff] transition-colors hover:bg-[#2b7fff]/25 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70"
+                className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#2b7fff]/35 bg-[#2b7fff]/15 px-4 py-2 text-xs font-medium text-[#cfe2ff] transition-colors hover:bg-[#2b7fff]/25 disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[38px]"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -256,7 +256,7 @@ export function ProjectsDirectoryClient({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleTierChange(tab.id)}
-                    className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70 ${
+                    className={`focus-ring min-h-[44px] cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors sm:min-h-[36px] ${
                       active
                         ? "border-white/25 bg-white/[0.12] font-semibold text-white"
                         : "border-white/[0.08] bg-white/[0.03] text-[#a1a8bc] hover:border-white/20 hover:text-white"
@@ -277,7 +277,7 @@ export function ProjectsDirectoryClient({
                       key={status}
                       type="button"
                       onClick={() => setStatusFilter(status)}
-                      className={`rounded-full px-3 py-1 font-mono text-[11px] transition-colors ${
+                      className={`focus-ring min-h-[44px] cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] transition-colors sm:min-h-[32px] ${
                         active
                           ? "bg-white/[0.13] text-white"
                           : "text-[#a1a8bc] hover:text-white"
@@ -289,14 +289,14 @@ export function ProjectsDirectoryClient({
                 })}
               </div>
 
-              <label className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#050507]/70 px-3 py-1.5 font-mono text-xs text-[#a1a8bc]">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
+              <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/[0.08] bg-[#050507]/70 px-3 py-1.5 font-mono text-xs text-[#a1a8bc] sm:min-h-[36px]">
+                <SlidersHorizontal className="h-3.5 w-3.5 text-[#858da4]" aria-hidden="true" />
                 <span>Sort</span>
                 <select
                   value={sortBy}
                   onChange={(event) => setSortBy(event.target.value as SortOption)}
                   aria-label="Sort projects"
-                  className="bg-transparent font-mono text-xs text-[#f4f6fb] focus:outline-none"
+                  className="cursor-pointer bg-transparent font-mono text-xs text-[#f4f6fb] focus:outline-none"
                 >
                   <option value="score" className="bg-[#0b0c12]">
                     Score
@@ -324,7 +324,7 @@ export function ProjectsDirectoryClient({
                   key={lang}
                   type="button"
                   onClick={() => setLanguageFilter(lang)}
-                  className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                  className={`focus-ring min-h-[44px] cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors sm:min-h-[32px] ${
                     active
                       ? "border-[#ff6b2b]/50 bg-[#ff6b2b]/15 text-[#ffb491]"
                       : "border-white/[0.08] bg-white/[0.03] text-[#a1a8bc] hover:border-white/20 hover:text-white"
@@ -365,7 +365,7 @@ export function ProjectsDirectoryClient({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-5 inline-flex items-center rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.15]"
+            className="focus-ring mt-5 inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.15]"
           >
             Reset All Filters
           </button>
@@ -414,18 +414,18 @@ export function ProjectsDirectoryClient({
                     key={project.slug}
                     className="transition-colors hover:bg-white/[0.03]"
                   >
-                    <td className="px-6 py-4 font-mono text-xs font-semibold text-[#a1a8bc]">
+                    <td className="tabular-nums px-6 py-4 font-mono text-xs font-semibold text-[#a1a8bc]">
                       #{String(idx + 1).padStart(2, "0")}
                     </td>
                     <td className="px-4 py-4">
                       <div className="flex flex-col">
                         <Link
                           href={`/projects/${project.slug}`}
-                          className="font-semibold text-[#f4f6fb] hover:text-white hover:underline"
+                          className="focus-ring inline-block w-fit cursor-pointer rounded font-semibold text-[#f4f6fb] hover:text-white hover:underline"
                         >
                           {project.displayTitle}
                         </Link>
-                        <span className="font-mono text-[11px] text-[#6c7388]">
+                        <span className="font-mono text-[11px] text-[#858da4]">
                           {project.category} | {project.primaryLanguage}
                         </span>
                       </div>
@@ -441,15 +441,15 @@ export function ProjectsDirectoryClient({
                         {project.status}
                       </span>
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-[#c7cddc]">
+                    <td className="tabular-nums px-4 py-4 font-mono text-xs text-[#c7cddc]">
                       {project.popularityScore.toFixed(1)}
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-[#c7cddc]">
+                    <td className="tabular-nums px-4 py-4 font-mono text-xs text-[#c7cddc]">
                       {project.scopeScore.toFixed(1)}
                     </td>
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
-                        <span className="w-10 font-mono text-xs font-semibold text-[#f4f6fb]">
+                        <span className="tabular-nums w-10 font-mono text-xs font-semibold text-[#f4f6fb]">
                           {project.score.toFixed(1)}
                         </span>
                         <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/[0.08]">
@@ -460,16 +460,16 @@ export function ProjectsDirectoryClient({
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-[#a1a8bc]">
+                    <td className="tabular-nums px-4 py-4 font-mono text-xs text-[#a1a8bc]">
                       <span className="inline-flex items-center gap-1">
-                        <GitCommitHorizontal className="h-3.5 w-3.5 text-[#6c7388]" aria-hidden="true" />
+                        <GitCommitHorizontal className="h-3.5 w-3.5 text-[#858da4]" aria-hidden="true" />
                         {project.commits}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-[#f4f6fb] transition-colors hover:bg-white/[0.14]"
+                        className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-[#f4f6fb] transition-colors hover:bg-white/[0.14] sm:min-h-[32px]"
                       >
                         <span>Deep Dive</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

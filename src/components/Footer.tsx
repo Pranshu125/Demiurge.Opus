@@ -13,15 +13,15 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center gap-3">
               <div className="h-8 w-8 overflow-hidden rounded-lg ring-1 ring-white/15">
                 <Image
-                  src="/images/prismlab-logo.jpg"
-                  alt="PrismLab prism mark"
+                  src="/images/demiurge-opus-logo.png"
+                  alt="Demiurge.Opus prism mark"
                   width={32}
                   height={32}
                   className="h-full w-full object-cover"
                 />
               </div>
               <span className="text-base font-semibold tracking-tight text-[#f4f6fb]">
-                PrismLab
+                Demiurge.Opus
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-[#a1a8bc]">
@@ -45,15 +45,15 @@ export function Footer() {
         {/* 4 Editorial Columns */}
         <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-4">
           <div>
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6c7388]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#858da4]">
               Flagship
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm sm:space-y-2">
               {FLAGSHIP_PROJECTS.map((project) => (
                 <li key={project.slug}>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[#a1a8bc] transition-colors hover:text-white"
+                    className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                   >
                     <span>{project.displayTitle}</span>
                     {project.liveUrl && (
@@ -72,15 +72,15 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6c7388]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#858da4]">
               Utility CLIs
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm sm:space-y-2">
               {CLI_PROJECTS.map((project) => (
                 <li key={project.slug}>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="text-[#a1a8bc] transition-colors hover:text-white"
+                    className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                   >
                     {project.displayTitle}
                   </Link>
@@ -89,7 +89,7 @@ export function Footer() {
               <li className="pt-1">
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[#f4f6fb] transition-colors hover:text-[#2b7fff]"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md font-mono text-xs text-[#f4f6fb] transition-colors hover:text-[#2b7fff] sm:min-h-[26px]"
                 >
                   <span>Browse all projects</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -99,19 +99,22 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6c7388]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#858da4]">
               Explore
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm sm:space-y-2">
               <li>
-                <Link href="/" className="text-[#a1a8bc] transition-colors hover:text-white">
+                <Link
+                  href="/"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
+                >
                   Overview
                 </Link>
               </li>
               <li>
                 <Link
                   href="/projects"
-                  className="text-[#a1a8bc] transition-colors hover:text-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                 >
                   All Projects
                 </Link>
@@ -119,7 +122,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/projects#ranking"
-                  className="text-[#a1a8bc] transition-colors hover:text-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                 >
                   Score Ranking
                 </Link>
@@ -127,7 +130,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/profiles"
-                  className="text-[#a1a8bc] transition-colors hover:text-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                 >
                   Profiles
                 </Link>
@@ -136,16 +139,16 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6c7388]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#858da4]">
               Connect
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-1 text-sm sm:space-y-2">
               <li>
                 <a
                   href="https://github.com/Pranshu125"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#a1a8bc] transition-colors hover:text-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-white/40" aria-hidden="true" />
@@ -154,7 +157,7 @@ export function Footer() {
               <li>
                 <a
                   href="mailto:agarwalpranshu125@gmail.com"
-                  className="break-all text-[#a1a8bc] transition-colors hover:text-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center break-all rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                 >
                   agarwalpranshu125@gmail.com
                 </a>
@@ -164,7 +167,7 @@ export function Footer() {
                   href="https://civicgram-pranshu125.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#a1a8bc] transition-colors hover:text-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                 >
                   <span>CivicGram Live</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-white/40" aria-hidden="true" />
@@ -175,7 +178,7 @@ export function Footer() {
                   href="https://muzac.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#a1a8bc] transition-colors hover:text-white"
+                  className="focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-md text-[#a1a8bc] transition-colors hover:text-white sm:min-h-[26px]"
                 >
                   <span>Muzac Live</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-white/40" aria-hidden="true" />
@@ -189,11 +192,11 @@ export function Footer() {
         <div className="border-t border-white/[0.08] pt-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <p className="font-mono text-xs text-[#858da4] sm:pt-1.5">
-              &copy; 2026 PrismLab &middot; Pranshu Agarwal
+              &copy; 2026 Demiurge.Opus &middot; Pranshu Agarwal
             </p>
 
             <details className="group w-full sm:w-auto sm:max-w-xl">
-              <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b7fff]/70 [&::-webkit-details-marker]:hidden">
+              <summary className="focus-ring inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-[#a1a8bc] transition-colors hover:border-white/20 hover:text-white sm:min-h-[36px] [&::-webkit-details-marker]:hidden">
                 <Scale className="h-3.5 w-3.5 text-[#2b7fff]" aria-hidden="true" />
                 <span>Ranking Methodology</span>
                 <ChevronDown
@@ -208,7 +211,7 @@ export function Footer() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
                   <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#f4f6fb]">
-                    PrismLab Composite Score (0 - 100)
+                    Demiurge.Opus Composite Score (0 - 100)
                   </span>
                   <span className="font-mono text-[11px] text-[#ff6b2b]">
                     35% Popularity / 65% Engineering Scope
