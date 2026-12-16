@@ -2,9 +2,7 @@ import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://demiurge-opus-pranshu125.vercel.app";
+  const baseUrl = "https://demiurge-opus-pranshu125.vercel.app";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
