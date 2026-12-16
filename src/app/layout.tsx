@@ -53,6 +53,29 @@ export const metadata: Metadata = {
   },
 };
 
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Demiurge.Opus",
+      url: "https://demiurge-opus-pranshu125.vercel.app",
+      description:
+        "Editorial rough-matte obsidian dark-glass engineering showcase and live GitHub telemetry directory for Pranshu Agarwal.",
+      author: {
+        "@type": "Person",
+        name: "Pranshu Agarwal",
+        alternateName: "Pranshu125",
+        url: "https://github.com/Pranshu125",
+        sameAs: [
+          "https://github.com/Pranshu125",
+          "https://github.com/Pranshu125/Demiurge.Opus",
+        ],
+      },
+    },
+  ],
+}).replace(/</g, "\\u003c");
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -64,6 +87,10 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen overflow-x-hidden bg-[#050507] text-[#f4f6fb] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }}
+        />
         <div className="matte-obsidian-bg" aria-hidden="true" />
         <a
           href="#main-content"
